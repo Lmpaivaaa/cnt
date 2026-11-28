@@ -1,0 +1,17 @@
+DR. ZERO - versão site (equipe MULTI 4)
+
+Como jogar no computador:
+  Abra o arquivo index.html com o navegador (Chrome ou Edge).
+
+Como colocar na internet (grátis):
+  - Netlify Drop: entre em app.netlify.com/drop e arraste esta pasta inteira. Ele gera um link do site.
+  - itch.io: crie um projeto do tipo "HTML", envie o arquivo ZIP desta pasta e marque "This file will be played in the browser".
+  - GitHub Pages: suba esta pasta num repositório e ative o Pages.
+
+Não separe os arquivos: o index.html precisa da pasta "jogo" ao lado dele.
+
+GitHub Pages (passo a passo):
+  1. Crie um repositório público (ex.: drzero).
+  2. "Add file" > "Upload files" e arraste index.html, favicon.png, LEIA-ME.txt e a pasta jogo. Clique em "Commit changes".
+  3. Settings > Pages > Source: "Deploy from a branch" > Branch: main, pasta / (root) > Save.
+  4. Em 1 ou 2 minutos o site fica em https://SEU-USUARIO.github.io/drzero/

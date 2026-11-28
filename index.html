@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.png">
+<title>Dr. Zero — equipe MULTI 4</title>
+<meta name="description" content="Dr. Zero: jogo em pixel art do projeto CNT da equipe MULTI 4.">
+<style>
+	html, body { margin: 0; height: 100%; background: #0b0710; color: #eee; font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+	#palco { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+	#tela { background: #000; image-rendering: pixelated; image-rendering: crisp-edges; outline: none;
+		width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); }
+	#carregando { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0b0710; z-index: 10; }
+	#carregando h1 { margin: 0; font-size: 44px; letter-spacing: 4px; color: #28c67f; }
+	#carregando p { margin: 0; color: #aaa; }
+	#carregando .trilho { width: 320px; height: 10px; background: #2a2333; border-radius: 5px; overflow: hidden; }
+	#carregando-barra { width: 0; height: 100%; background: #28c67f; transition: width .15s; }
+	#cheia { position: fixed; right: 12px; bottom: 10px; z-index: 5; background: rgba(40,198,127,.15); color: #9fe8c4; border: 1px solid #28c67f;
+		border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; opacity: .55; }
+	#cheia:hover { opacity: 1; }
+</style>
+</head>
+<body>
+	<div id="carregando">
+		<h1>DR. ZERO</h1>
+		<p>Carregando o jogo…</p>
+		<div class="trilho"><div id="carregando-barra"></div></div>
+		<p style="font-size:13px">Use teclado e mouse • equipe MULTI 4</p>
+	</div>
+	<div id="palco"><canvas id="tela" width="1280" height="720" tabindex="0"></canvas></div>
+	<button id="cheia" title="Tela cheia">⛶ Tela cheia</button>
+	<script>
+		document.getElementById("cheia").onclick = () => {
+			const el = document.documentElement;
+			if (!document.fullscreenElement) (el.requestFullscreen || el.webkitRequestFullscreen).call(el); else document.exitFullscreen();
+		};
+	</script>
+	<script src="jogo/dados.js"></script>
+	<script src="jogo/imagens.js"></script>
+	<script src="jogo/runtime.js"></script>
+	<script src="jogo/main.js"></script>
+</body>
+</html>
